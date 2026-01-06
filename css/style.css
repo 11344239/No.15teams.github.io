@@ -1,0 +1,193 @@
+/* --- 核心配色：黑白極簡主義 (High-End Monochrome) --- */
+:root { 
+    --primary: #000000;       /* 主色：純黑 */
+    --secondary: #666666;     /* 次要：中灰 */
+    --bg: #fdfdfd;            /* 背景：接近純白 */
+    --card-bg: #ffffff;       /* 卡片背景 */
+    --text: #1a1a1a;          /* 文字：深灰黑 */
+    --border: #e5e5e5;        /* 邊框：淺灰 */
+    --danger: #000000;        /* 警示：依然用黑色，以粗體區分 */
+}
+
+/* 基礎設定 */
+body { 
+    font-family: 'PingFang TC', 'Microsoft JhengHei', 'Helvetica Neue', Helvetica, sans-serif; 
+    background: var(--bg); 
+    margin: 0; 
+    padding-bottom: 120px; 
+    color: var(--text); 
+    overflow-x: hidden; 
+    letter-spacing: 1px; 
+    -webkit-font-smoothing: antialiased; 
+}
+
+/* --- 導覽頁 --- */
+#intro-overlay {
+    position: fixed; inset: 0; background: #000; z-index: 9999; 
+    overflow-y: scroll; scroll-snap-type: y mandatory; 
+    transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+#intro-overlay.hidden { transform: translateY(-100%); }
+
+.intro-slide {
+    position: relative; width: 100%; height: 100vh; 
+    scroll-snap-align: start; 
+    background-size: cover; background-position: center; 
+    display: flex; flex-direction: column; justify-content: center; align-items: center; 
+    color: white; text-align: center;
+    filter: grayscale(100%);
+}
+.intro-mask { position: absolute; inset: 0; background: rgba(0,0,0,0.5); z-index: 1; }
+.intro-content { position: relative; z-index: 2; padding: 20px; animation: fadeInUp 1.2s ease; }
+.intro-content h2 { font-size: 3em; margin-bottom: 15px; letter-spacing: 4px; font-weight: 300; border-bottom: 1px solid white; display: inline-block; padding-bottom: 10px; }
+.intro-content p { font-size: 1.1em; opacity: 0.9; max-width: 80%; margin: 0 auto; line-height: 2; font-weight: 300; }
+
+.intro-enter-btn {
+    position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%);
+    z-index: 10000; background: #fff; color: #000;
+    padding: 12px 40px; border-radius: 0; font-size: 1em; font-weight: 600; letter-spacing: 2px;
+    cursor: pointer; border: 1px solid #fff; transition: 0.4s; text-transform: uppercase;
+}
+.intro-enter-btn:hover { background: #000; color: #fff; }
+
+.scroll-hint { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 2; font-size: 14px; letter-spacing: 2px; color: rgba(255,255,255,0.6); animation: bounce 2s infinite; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.02); } 100% { transform: translateX(-50%) scale(1); } }
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);} 40% {transform: translateX(-50%) translateY(-10px);} 60% {transform: translateX(-50%) translateY(-5px);} }
+
+/* --- [新增] 動態廣告橫幅樣式 --- */
+.ad-banner-container {
+    position: relative; width: 100%; 
+    height: 320px; /* 大尺寸廣告 */
+    overflow: hidden; margin-bottom: 20px; background: #000;
+}
+.ad-track { display: flex; height: 100%; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+.ad-slide { min-width: 100%; position: relative; height: 100%; }
+.ad-bg-img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) brightness(0.6); }
+.ad-content-overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; color: white; text-align: center; padding: 20px;
+}
+.ad-title { font-size: 2em; font-weight: 600; margin-bottom: 15px; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+.ad-desc { font-size: 1.1em; opacity: 0.9; letter-spacing: 1px; font-weight: 300; }
+.ad-indicators {
+    position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px;
+}
+.ad-dot { width: 10px; height: 10px; background: rgba(255,255,255,0.3); cursor: pointer; transition: 0.3s; border-radius: 50%; }
+.ad-dot.active { background: #fff; transform: scale(1.3); }
+
+/* --- 通用 UI --- */
+#login-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 3000; display: none; flex-direction: column; padding: 40px; justify-content: center; backdrop-filter: blur(5px); }
+.login-box { max-width: 400px; margin: auto; width: 100%; background: #fff; padding: 40px; border-radius: 0; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+.input-group input { width: 100%; padding: 15px; border: 1px solid #ccc; border-radius: 0; background: #fff; outline: none; box-sizing: border-box; font-size: 16px; margin-bottom: 10px; transition: border-color 0.3s; }
+.input-group input:focus { border-color: #000; }
+.error-msg { color: #000; font-weight: bold; font-size: 0.8em; margin-bottom: 10px; border-left: 3px solid #000; padding-left: 10px; display: none; text-align: left; }
+.switch-link { text-align: center; margin-top: 25px; color: #666; cursor: pointer; text-decoration: none; font-size: 0.85em; border-bottom: 1px solid transparent; display: inline-block;}
+.switch-link:hover { color: #000; border-bottom: 1px solid #000; }
+
+header { background: rgba(255,255,255,0.95); padding: 20px; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #eee; display: flex; flex-direction: column; gap: 15px; backdrop-filter: blur(10px); }
+.header-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.search-container { flex: 1; margin: 0 15px; position: relative; }
+.search-container input { width: 100%; padding: 10px 0; border-radius: 0; border: none; border-bottom: 1px solid #ccc; background: transparent; outline: none; box-sizing: border-box; font-size: 1em; }
+.search-container input:focus { border-bottom: 1px solid #000; }
+
+#search-history-box { display: none; padding: 5px 0; overflow-x: auto; white-space: nowrap; gap: 8px; -webkit-overflow-scrolling: touch; }
+.history-tag { display: inline-block; background: #fff; color: #333; padding: 5px 15px; border: 1px solid #ccc; border-radius: 0; font-size: 0.8em; cursor: pointer; margin-right: 5px; transition: 0.3s; }
+.history-tag:hover { background: #000; color: #fff; border-color: #000; }
+.clear-history { color: #999; font-size: 0.8em; cursor: pointer; margin-left: 5px; text-decoration: underline; }
+
+#sidebar { position: fixed; top: 0; right: -100%; width: 80%; height: 100%; background: #fff; z-index: 2500; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); padding: 40px; box-sizing: border-box; border-left: 1px solid #eee; }
+#sidebar.active { right: 0; }
+.sidebar-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2499; display: none; }
+.sidebar-item { padding: 20px 0; border-bottom: 1px solid #eee; cursor: pointer; display: flex; align-items: center; gap: 15px; font-weight: 400; font-size: 1.1em; letter-spacing: 1px; }
+
+section { display: none; padding: 20px; max-width: 600px; margin: auto; }
+section.active { display: block; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.card { background: white; border: 1px solid #eee; border-radius: 0; margin-bottom: 20px; overflow: hidden; box-shadow: none; }
+
+.btn-buy { background: #000; color: white; border: 1px solid #000; padding: 12px; border-radius: 0; width: 100%; cursor: pointer; font-weight: 500; letter-spacing: 2px; transition: 0.3s; }
+.btn-buy:hover { background: #fff; color: #000; }
+.btn-buy:active { transform: scale(0.98); }
+
+.post-img { width: 100%; max-height: 400px; object-fit: cover; display: block; filter: grayscale(100%); transition: filter 0.3s; }
+.post-img:hover { filter: grayscale(0%); }
+.post-content { padding: 20px; }
+.post-action { display: flex; gap: 20px; padding: 15px 20px; border-top: 1px solid #eee; color: #666; font-size: 0.9em; }
+.liked { color: #000; font-weight: bold; }
+
+.bank-card { background: #1a1a1a; color: #fff; padding: 25px; border-radius: 0; margin-bottom: 15px; position: relative; border: 1px solid #000; box-shadow: 5px 5px 0px rgba(0,0,0,0.1); }
+
+.bottom-nav { position: fixed; bottom: 0; width: 100%; background: #fff; display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #000; z-index: 1000; }
+.nav-item { text-align: center; font-size: 0.75em; color: #999; cursor: pointer; transition: 0.3s; flex: 1; letter-spacing: 1px; }
+.nav-item.active { color: #000; font-weight: 600; }
+.nav-item i { font-size: 1.4em; display: block; margin-bottom: 5px; font-style: normal; }
+
+.site-footer { position: fixed; bottom: 60px; left: 0; width: 100%; height: 40px; background-color: #fafafa; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box; z-index: 1001; font-size: 0.75em; color: #999; letter-spacing: 1px; }
+.footer-link { cursor: pointer; color: #000; text-decoration: none; border-bottom: 1px solid #ccc; }
+
+.modal { display: none; position: fixed; inset: 0; background: #fff; z-index: 2600; padding: 25px; overflow-y: auto; padding-bottom: 100px; }
+.modal.active { display: block; }
+.close-x { position: absolute; top: 20px; right: 20px; left: auto; font-size: 28px; color: #000; cursor: pointer; line-height: 1; font-weight: 300; }
+.modal h3 { margin-top: 20px; text-align: center; border-bottom: 1px solid #000; padding-bottom: 20px; letter-spacing: 2px; }
+
+.policy-content { height: 300px; overflow-y: scroll; text-align: left; background: #fff; padding: 20px; border-radius: 0; font-size: 0.9em; line-height: 1.8; color: #444; border: 1px solid #eee; margin-bottom: 15px; }
+.policy-content h4 { margin: 20px 0 10px 0; color: #000; text-transform: uppercase; }
+
+.cart-item { display: flex; padding: 15px; border-bottom: 1px solid #eee; align-items: center; }
+.cart-img { width: 70px; height: 70px; object-fit: cover; border-radius: 0; margin-right: 20px; filter: grayscale(100%); }
+.qty-btn { width: 30px; height: 30px; background: #fff; border: 1px solid #ccc; color: #000; cursor: pointer; }
+.checkout-bar { position: sticky; bottom: 0; background: #fff; padding: 20px; border-top: 1px solid #000; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1em; }
+
+.order-row { padding: 15px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.order-status { font-size: 0.75em; padding: 4px 10px; border-radius: 0; background: #fff; color: #000; border: 1px solid #ccc; }
+.status-ship { background: #fff; color: #000; border: 1px solid #000; }
+.status-receive { background: #000; color: #fff; border: 1px solid #000; }
+.status-done { background: #f0f0f0; color: #999; border: none; }
+
+#shop-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+.product-card { background: white; border-radius: 0; border: 1px solid #eee; transition: 0.3s; box-shadow: none; }
+.product-card:hover { border-color: #000; }
+.product-img { width: 100%; height: 160px; object-fit: cover; display: block; filter: grayscale(100%); transition: 0.3s; cursor: pointer; }
+.product-card:hover .product-img { filter: grayscale(0%); }
+.product-info { padding: 15px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+.pagination-ctrl { margin-top: 30px; padding-bottom: 20px; }
+.page-btn { background: white; border: 1px solid #000; padding: 8px 20px; border-radius: 0; cursor: pointer; color: #000; font-size: 0.9em; transition: 0.2s;}
+.page-btn:hover { background: #000; color: #fff; }
+.page-num { font-weight: bold; color: #000; border-bottom: 2px solid #000; padding: 0 5px; }
+
+.checkout-section { background: white; padding: 20px; border-radius: 0; margin-bottom: 0; border: none; border-bottom: 1px solid #eee; }
+.section-title { font-weight: 600; margin-bottom: 15px; font-size: 0.9em; display: flex; justify-content: space-between; letter-spacing: 1px; }
+.bill-total { border-top: 2px solid #000; padding-top: 15px; font-size: 1.3em; color: #000; }
+.pay-select { width: 100%; padding: 12px; border-radius: 0; border: 1px solid #ccc; background: white; font-size: 1em; }
+
+.member-card { background: #fff; border: 1px solid #eee; border-radius: 0; padding: 25px 15px; text-align: center; box-shadow: none; transition: 0.3s; }
+.member-card:hover { border-color: #000; }
+/* 修改處：移除了 filter: grayscale(100%);，讓照片變成彩色 */
+.member-photo { width: 80px; height: 80px; border-radius: 0; background: #ddd; margin: 0 auto 15px; object-fit: cover; border: 1px solid #000; }
+.member-desc { background: #f9f9f9; padding: 10px; border-radius: 0; border-left: 2px solid #000; text-align: justify; font-size: 0.85em; color: #555; }
+
+#photo-viewer { display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.98); z-index: 4000; justify-content: center; align-items: center; flex-direction: column; }
+#photo-viewer.active { display: flex; }
+#viewer-close { margin-top: 20px; color: #000; border: 1px solid #000; padding: 8px 30px; border-radius: 20px; cursor: pointer; letter-spacing: 2px; }
+#viewer-img { max-width: 90%; max-height: 80vh; object-fit: contain; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+.journey-text { line-height: 2; color: #333; font-size: 0.95em; }
+input[type="checkbox"] { accent-color: #000; }
+
+.detail-img { width: 100%; height: 300px; object-fit: cover; border: 1px solid #eee; margin-bottom: 20px; }
+.detail-title { font-size: 1.6em; font-weight: 600; margin-bottom: 10px; letter-spacing: 1px; }
+.detail-price { font-size: 1.4em; font-weight: bold; margin-bottom: 20px; color: #000; }
+.detail-desc { line-height: 1.8; color: #555; font-size: 0.95em; margin-bottom: 30px; text-align: justify; }
+.detail-meta { display: flex; gap: 10px; margin-bottom: 20px; }
+.star-box { display: flex; gap: 5px; font-size: 1.5em; cursor: pointer; margin: 10px 0; }
+.star { color: #ccc; transition: 0.2s; }
+.star.active { color: #000; }
+.review-section { margin-top: 40px; border-top: 1px solid #000; padding-top: 20px; }
+.review-item { padding: 15px 0; border-bottom: 1px solid #eee; }
+.review-user { font-weight: bold; display: flex; justify-content: space-between; }
+.review-stars { color: #000; letter-spacing: 2px; font-size: 0.9em; }
+.review-text { margin-top: 8px; color: #444; line-height: 1.5; }
+.review-date { font-size: 0.8em; color: #999; margin-top: 5px; }
